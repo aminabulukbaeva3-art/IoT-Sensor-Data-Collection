@@ -1,0 +1,639 @@
+[
+    {
+        "id": "d7702c27a22d39bd",
+        "type": "tab",
+        "label": "Поток 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9149e957a8c01c14",
+        "type": "mqtt in",
+        "z": "d7702c27a22d39bd",
+        "name": "",
+        "topic": "smart_home/room1/sensors",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "0a3a7bb2040722b0",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "3bdce0ac97210fe6",
+                "259aa882e2cb9525",
+                "a32afa2af237cfe2",
+                "8aeb4ae735f9ed62",
+                "7c3aef794c0bc6d4",
+                "3f7d3ff8b7fd78f5"
+            ]
+        ]
+    },
+    {
+        "id": "3df384649aa53469",
+        "type": "ui-gauge",
+        "z": "d7702c27a22d39bd",
+        "name": "",
+        "group": "87959c98753819be",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "25",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 630,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3bdce0ac97210fe6",
+        "type": "function",
+        "z": "d7702c27a22d39bd",
+        "name": "Extract Temperature",
+        "func": "msg.payload = msg.payload.temperature;\nreturn msg;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 200,
+        "wires": [
+            [
+                "3df384649aa53469"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "2885dec929d79d77",
+        "type": "ui-gauge",
+        "z": "d7702c27a22d39bd",
+        "name": "",
+        "group": "87959c98753819be",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "50",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 640,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "259aa882e2cb9525",
+        "type": "function",
+        "z": "d7702c27a22d39bd",
+        "name": "Extract Humidity",
+        "func": "msg.payload = msg.payload.humidity;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 280,
+        "wires": [
+            [
+                "2885dec929d79d77"
+            ]
+        ]
+    },
+    {
+        "id": "a32afa2af237cfe2",
+        "type": "function",
+        "z": "d7702c27a22d39bd",
+        "name": "Extract Motion",
+        "func": "msg.payload = msg.payload.motion;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 340,
+        "wires": [
+            [
+                "1bd1c62ee6a409ee"
+            ]
+        ]
+    },
+    {
+        "id": "8aeb4ae735f9ed62",
+        "type": "function",
+        "z": "d7702c27a22d39bd",
+        "name": "Extract Light",
+        "func": "msg.payload = msg.payload.light;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 420,
+        "wires": [
+            [
+                "59d568ec1c109b52"
+            ]
+        ]
+    },
+    {
+        "id": "1bd1c62ee6a409ee",
+        "type": "ui-gauge",
+        "z": "d7702c27a22d39bd",
+        "name": "",
+        "group": "87959c98753819be",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Motion",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "Detected",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 630,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "59d568ec1c109b52",
+        "type": "ui-gauge",
+        "z": "d7702c27a22d39bd",
+        "name": "",
+        "group": "87959c98753819be",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Light",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ADC",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1500",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "3000",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "4095",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 610,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7c3aef794c0bc6d4",
+        "type": "function",
+        "z": "d7702c27a22d39bd",
+        "name": "Brightness",
+        "func": "msg.payload = Number(msg.payload.brightness);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 500,
+        "wires": [
+            [
+                "9314408e34c70dcf"
+            ]
+        ]
+    },
+    {
+        "id": "9314408e34c70dcf",
+        "type": "ui-gauge",
+        "z": "d7702c27a22d39bd",
+        "name": "",
+        "group": "87959c98753819be",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "LED brightness control",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "PWM",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "100",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "200",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "255",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 640,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3f7d3ff8b7fd78f5",
+        "type": "function",
+        "z": "d7702c27a22d39bd",
+        "name": "Prepare Sensor Data",
+        "func": "let data = msg.payload;\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data);\n}\n\nlet temperature = Number(data.temperature);\nlet humidity = Number(data.humidity);\nlet motion = Number(data.motion);\nlet light = Number(data.light);\n\nmsg.topic = `INSERT INTO sensor_data\n(timestamp, temperature, humidity, motion, light)\nVALUES (datetime('now'), ${temperature}, ${humidity}, ${motion}, ${light});`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 560,
+        "wires": [
+            [
+                "058974cd6b9525a6"
+            ]
+        ]
+    },
+    {
+        "id": "058974cd6b9525a6",
+        "type": "sqlite",
+        "z": "d7702c27a22d39bd",
+        "mydb": "fdc972477f87fcf4",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 560,
+        "y": 560,
+        "wires": [
+            [
+                "9136063ea8b36666"
+            ]
+        ]
+    },
+    {
+        "id": "9136063ea8b36666",
+        "type": "debug",
+        "z": "d7702c27a22d39bd",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "31110f144fb5ee58",
+        "type": "sqlite",
+        "z": "d7702c27a22d39bd",
+        "mydb": "fdc972477f87fcf4",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 580,
+        "y": 640,
+        "wires": [
+            [
+                "9136063ea8b36666"
+            ]
+        ]
+    },
+    {
+        "id": "262d4d886993bd64",
+        "type": "inject",
+        "z": "d7702c27a22d39bd",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT * FROM sensor_data ORDER BY id DESC LIMIT 20;",
+        "payload": "",
+        "payloadType": "date",
+        "x": 380,
+        "y": 640,
+        "wires": [
+            [
+                "31110f144fb5ee58"
+            ]
+        ]
+    },
+    {
+        "id": "0a3a7bb2040722b0",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public Broker",
+        "broker": "\tbroker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "87959c98753819be",
+        "type": "ui-group",
+        "name": "Room Sensors",
+        "page": "f846b771abfc4ab6",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "fdc972477f87fcf4",
+        "type": "sqlitedb",
+        "db": "iot_sensors.db",
+        "mode": "RWC",
+        "ext": true
+    },
+    {
+        "id": "f846b771abfc4ab6",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "7a7d790cb46b1594",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "7be4c04f390779d5",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "7a7d790cb46b1594",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "7be4c04f390779d5",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "69b605de6b78424d",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.39.0",
+            "node-red-node-sqlite": "3.0.0"
+        }
+    }
+]
